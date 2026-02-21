@@ -20,7 +20,9 @@ const { wallets } = getDefaultWallets();
 
 const config = getDefaultConfig({
   appName: "DE-RAG Marketplace",
-  projectId: "YOUR_PROJECT_ID",
+  projectId:
+    process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID ||
+    "fallback_project_id_1234567890",
   wallets: [
     ...wallets,
     {
